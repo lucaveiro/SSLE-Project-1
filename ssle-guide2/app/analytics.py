@@ -91,8 +91,10 @@ def average_temp():
         "average_temperature": round(sum(temps) / len(temps), 2),  # valor corrigido
         "average_raw": round(sum(raw) / len(raw), 2),              # sem correção (comparação)
         "median": round(med, 2),
-        "min": min(temps),
-        "max": max(temps),
+        # min/max continuam a ser os valores BRUTOS: o poller do Projeto 1
+        # (regra Wazuh 100300) deteta a fraude a partir do "max" do /average
+        "min": min(raw),
+        "max": max(raw),
         "count": len(readings),
         "used": len(clean),
         "suspect_readings": n_suspect,
